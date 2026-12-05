@@ -5,6 +5,19 @@
 - **jar**：`build/libs/cptcore-1.0.0.jar`
 - **封面**：`docs/covers/cptcore-cover.png`（720×450，16:10）
 - **源码**：`src/main/java/com/client/core/CptCore.java`、`src/main/resources/core/META-INF/mods.toml`
+- **许可证**：`LICENSE`（MIT）
+
+---
+
+## 许可证（填表用）
+
+| 平台 | 填什么 |
+| --- | --- |
+| Modrinth | License 选 **MIT License** |
+| 中文站 | 若有许可证字段，填 **MIT** |
+| mods.toml | 已声明 `license="MIT"` |
+
+仓库根目录已附标准 MIT LICENSE 正文，Copyright 归 `bl18878319165`。
 
 ---
 
@@ -85,6 +98,8 @@ Shared core library for the CPT mod series. Provides configuration, memory manag
 ## Source
 https://github.com/bl18878319165/cpt-mod-series
 ```
+
+**License：** `MIT License`
 
 **Categories：** `Library`
 
