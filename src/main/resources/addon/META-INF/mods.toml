@@ -1,0 +1,48 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="cptaddon"
+version="1.0.0"
+displayName="CPT Extra Modules"
+authors="CPT Contributors"
+description='''
+Additional client-side modules that extend Client Performance Tweaks.
+Requires both CPT Core Library and Client Performance Tweaks.
+'''
+
+[[dependencies.cptaddon]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cptaddon]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cptaddon]]
+    modId="cptcore"
+    mandatory=true
+    versionRange="[1.0.0,2.0.0)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.cptaddon]]
+    modId="clientperformance"
+    mandatory=true
+    versionRange="[1.0.0,2.0.0)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.cptaddon]]
+    modId="architectury"
+    mandatory=true
+    versionRange="[9.2.14,)"
+    ordering="NONE"
+    side="BOTH"

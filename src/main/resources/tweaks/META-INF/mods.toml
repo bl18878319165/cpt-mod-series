@@ -1,0 +1,41 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="clientperformance"
+version="1.0.0"
+displayName="Client Performance Tweaks"
+authors="CPT Contributors"
+description='''
+Lightweight client-side maintenance: periodic memory cleanup and runtime status reporting.
+Requires CPT Core Library.
+'''
+
+[[dependencies.clientperformance]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.clientperformance]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.clientperformance]]
+    modId="cptcore"
+    mandatory=true
+    versionRange="[1.0.0,2.0.0)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.clientperformance]]
+    modId="cloth_config"
+    mandatory=true
+    versionRange="[11.1.136,)"
+    ordering="NONE"
+    side="BOTH"
