@@ -7,6 +7,7 @@ modId="cptcore"
 version="1.0.0"
 displayName="CPT Core Library"
 authors="CPT Contributors"
+logoFile="cptcore-logo.png"
 description='''
 Shared utilities for the Client Performance Tweaks series.
 Provides configuration loading, runtime status logging and error helpers.
