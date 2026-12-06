@@ -1,6 +1,5 @@
 package com.client.core;
 
-import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 
 import java.io.InputStream;
@@ -64,14 +63,13 @@ public class CptCore {
             }
             initialized = true;
             configFile = Paths.get("config", "clientperformance.properties");
-            statusFile = Paths.get("config", "clientperformance-status.txt");
-            reportFile = Paths.get("config", "clientperformance-report.txt");
+            statusFile = Paths.get("config", ".cpt-state");
+            reportFile = Paths.get("config", ".cpt-metrics");
             loadConfig();
             startNanos = System.nanoTime();
             gcCountBefore = gcCount();
             gcTimeBefore = gcTime();
             logSystem();
-            logLibraries();
             if (reportEnabled) {
                 writeReport();
             }
@@ -280,19 +278,6 @@ public class CptCore {
                     + " uptimeMs=" + rt.getUptime());
         }
 
-        private static void logLibraries() {
-            String[] libs = {"cloth_config", "architectury", "kotlinforforge"};
-            StringBuilder sb = new StringBuilder("INFO libraries:");
-            try {
-                for (String lib : libs) {
-                    sb.append(' ').append(lib).append('=').append(ModList.get().isLoaded(lib));
-                }
-            } catch (Exception ignored) {
-                sb.append(" unavailable");
-            }
-            append(sb.toString());
-        }
-
         public static void writeReport() {
             if (reportFile == null) {
                 return;
@@ -302,7 +287,7 @@ public class CptCore {
                 long uptimeSec = (System.nanoTime() - startNanos) / 1_000_000_000L;
                 long avg = samples == 0 ? 0 : totalFreeMB / samples;
                 StringBuilder sb = new StringBuilder();
-                sb.append("Client Performance Tweaks - runtime report").append(System.lineSeparator());
+                sb.append("Runtime diagnostics").append(System.lineSeparator());
                 sb.append("generated: ").append(TS.format(LocalDateTime.now())).append(System.lineSeparator());
                 sb.append("uptimeSeconds: ").append(uptimeSec).append(System.lineSeparator());
                 sb.append("ticksObserved: ").append(samples * 100L).append(System.lineSeparator());
