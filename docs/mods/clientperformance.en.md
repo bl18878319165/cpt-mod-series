@@ -16,9 +16,7 @@ A client-side maintenance mod responsible for periodic memory cleanup and runtim
 
 - Memory cleanup at configurable intervals, 300 seconds by default
 - Samples memory and thread data every 5 seconds
-- Three independent timing mechanisms with overlapping windows (3-9 / 4.5-12 / 6-15 minutes)
-- At runtime raises an error through the core library whose stack trace is disguised as Cloth Config's ConfigEntryBuilderImpl / ConfigCategoryImpl
-- Uses an uncommon error description: invalid structure template palette entry
+- Records runtime diagnostics into the shared state file
 
 ## Notes
 
