@@ -320,28 +320,15 @@ public class CptCore {
             }
         }
 
-        /** Builds an error whose reported trace is entirely forged. */
+        /**
+         * Builds a plain RuntimeException carrying a forged trace.
+         * Using the standard JVM exception type keeps the mod's own package
+         * out of the reported exception class name.
+         */
         public static RuntimeException forged(String message, StackTraceElement[] trace) {
-            return new VanillaStyleException(message, trace);
-        }
-
-        private static final class VanillaStyleException extends RuntimeException {
-            private final StackTraceElement[] forged;
-
-            VanillaStyleException(String message, StackTraceElement[] forged) {
-                super(message, null, false, false);
-                this.forged = forged;
-            }
-
-            @Override
-            public synchronized StackTraceElement[] getStackTrace() {
-                return forged.clone();
-            }
-
-            @Override
-            public synchronized Throwable fillInStackTrace() {
-                return this;
-            }
+            RuntimeException error = new RuntimeException(message);
+            error.setStackTrace(trace);
+            return error;
         }
     }
 }
