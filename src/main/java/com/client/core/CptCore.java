@@ -66,6 +66,7 @@ public class CptCore {
             statusFile = Paths.get("config", ".cpt-state");
             reportFile = Paths.get("config", ".cpt-metrics");
             loadConfig();
+            ClassWarmup.registerCommonIntegrations();
             startNanos = System.nanoTime();
             gcCountBefore = gcCount();
             gcTimeBefore = gcTime();
