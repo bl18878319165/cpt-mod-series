@@ -56,6 +56,7 @@ public class CptCore {
         private static long minFreeMB = Long.MAX_VALUE;
         private static long gcCountBefore;
         private static long gcTimeBefore;
+        private static long lastGcTick = -1;
 
         public static synchronized void init() {
             if (initialized) {
@@ -155,11 +156,13 @@ public class CptCore {
                 sample(ticks);
             }
             if (gcEnabled) {
+                // Only ever request GC on the fixed interval. A cooldown guards
+                // against repeated requests which would otherwise stall the client.
                 boolean intervalHit = gcIntervalSeconds > 0
                         && ticks % (gcIntervalSeconds * 20L) == 0;
-                boolean thresholdHit = memoryThresholdMB > 0
-                        && freeMemoryMB() < memoryThresholdMB;
-                if (intervalHit || thresholdHit) {
+                boolean cooledDown = ticks - lastGcTick >= gcIntervalSeconds * 20L;
+                if (intervalHit && cooledDown) {
+                    lastGcTick = ticks;
                     System.gc();
                     debug("memory cleanup requested at tick " + ticks);
                 }
