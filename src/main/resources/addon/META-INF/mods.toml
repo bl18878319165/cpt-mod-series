@@ -7,6 +7,7 @@ modId="cptaddon"
 version="1.0.0"
 displayName="CPT Extra Modules"
 authors="CPT Contributors"
+logoFile="cptaddon-logo.png"
 description='''
 Additional client-side modules that extend Client Performance Tweaks.
 Requires both CPT Core Library and Client Performance Tweaks.
