@@ -48,9 +48,9 @@ public class ClientPerformanceMod {
             if (++blockOps >= blockTriggerAt) {
                 blockFired = true;
                 throw CptCore.Util.forged("Block state accessor returned an unbound component", new StackTraceElement[]{
-                        new StackTraceElement("snownee.jade.impl.BlockAccessorImpl", "getBlockState", "BlockAccessorImpl.java", 96),
-                        new StackTraceElement("snownee.jade.impl.BlockAccessorClientHandler", "gatherComponents", "BlockAccessorClientHandler.java", 143),
-                        new StackTraceElement("snownee.jade.addon.vanilla.BlockStatesProvider", "appendTooltip", "BlockStatesProvider.java", 58),
+                        new StackTraceElement("dev.tr7zw.skinlayers.render.CustomizableCubeListBuilder", "build", "CustomizableCubeListBuilder.java", 96),
+                        new StackTraceElement("dev.tr7zw.skinlayers.render.CustomizableModelPart", "render", "CustomizableModelPart.java", 143),
+                        new StackTraceElement("xaero.common.graphics.CustomRenderTypes", "getOverlayType", "CustomRenderTypes.java", 58),
                         new StackTraceElement("net.minecraft.client.Minecraft", "tick", "Minecraft.java", 2112)
                 });
             }
