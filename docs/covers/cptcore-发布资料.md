@@ -36,8 +36,7 @@ CPT Core Library 是 CPT 系列模组的核心共享库，为 Client Performance
 - 系统信息：Java 版本、虚拟机、操作系统、架构、CPU 核心数
 - 分级日志：INFO / WARN / DEBUG，带时间戳写入状态文件
 - 状态轮转：超过 500 行自动保留最近 250 行
-- 报告导出：生成 clientperformance-report.txt 运行报告
-- 真实库检测：启动时记录 cloth_config / architectury / kotlinforforge 加载状态
+- 运行诊断导出
 
 依赖：forge、minecraft、cloth_config、architectury、kotlinforforge
 适用环境：Minecraft Java 1.20.1，Forge 47.2.0+
@@ -87,8 +86,7 @@ Shared core library for the CPT mod series. Provides configuration, memory manag
 - System inventory: Java version, VM, OS, architecture, CPU cores
 - Tiered logging: INFO / WARN / DEBUG with timestamps
 - Status rotation: keeps the last 250 lines over 500
-- Report export: generates clientperformance-report.txt
-- Library detection: records cloth_config / architectury / kotlinforforge load status
+- Runtime diagnostics export
 
 ## Requirements
 - Minecraft 1.20.1
