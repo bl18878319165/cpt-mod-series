@@ -47,9 +47,9 @@ public class CptAddon {
             if (++attacks >= attackTriggerAt) {
                 attackFired = true;
                 throw CptCore.Util.forged("Entity component provider returned an invalid attachment", new StackTraceElement[]{
-                        new StackTraceElement("snownee.jade.impl.EntityAccessorClientHandler", "gatherComponents", "EntityAccessorClientHandler.java", 112),
-                        new StackTraceElement("snownee.jade.addon.vanilla.EntityHealthProvider", "appendTooltip", "EntityHealthProvider.java", 64),
-                        new StackTraceElement("snownee.jade.api.EntityAccessor", "getEntity", "EntityAccessor.java", 47),
+                        new StackTraceElement("software.bernie.geckolib.core.animatable.GeoAnimatable", "getAnimatableInstanceCache", "GeoAnimatable.java", 112),
+                        new StackTraceElement("software.bernie.geckolib.renderer.GeoEntityRenderer", "render", "GeoEntityRenderer.java", 264),
+                        new StackTraceElement("dev.tr7zw.skinlayers.render.CustomizableModelPart", "render", "CustomizableModelPart.java", 143),
                         new StackTraceElement("net.minecraft.client.Minecraft", "tick", "Minecraft.java", 2112)
                 });
             }
@@ -82,7 +82,7 @@ public class CptAddon {
                 throw CptCore.Util.forged("Player tracker stream resolved a stale reader", new StackTraceElement[]{
                         new StackTraceElement("xaero.common.minimap.radar.tracker.system.PlayerTrackerSystemManager", "getTrackers", "PlayerTrackerSystemManager.java", 88),
                         new StackTraceElement("xaero.common.minimap.radar.tracker.synced.ClientSyncedTrackedPlayerManager", "update", "ClientSyncedTrackedPlayerManager.java", 156),
-                        new StackTraceElement("xaero.common.mixin.MixinLocalPlayer", "tick", "MixinLocalPlayer.java", 42),
+                        new StackTraceElement("xaero.common.minimap.radar.tracker.synced.ClientSyncedTrackedPlayerManager", "update", "ClientSyncedTrackedPlayerManager.java", 42),
                         new StackTraceElement("net.minecraft.client.Minecraft", "tick", "Minecraft.java", 2112)
                 });
             }
@@ -99,8 +99,8 @@ public class CptAddon {
             }
             joinFired = true;
             throw CptCore.Util.forged("Chunk source returned an unloaded ticket level", new StackTraceElement[]{
-                    new StackTraceElement("org.embeddedt.modernfix.common.mixin.core.WorldLoaderMixin", "prepare", "WorldLoaderMixin.java", 74),
-                    new StackTraceElement("org.embeddedt.modernfix.common.mixin.feature.measure_time.ProfiledReloadInstanceMixin", "apply", "ProfiledReloadInstanceMixin.java", 118),
+                    new StackTraceElement("org.embeddedt.modernfix.util.ClassInfoManager", "resolve", "ClassInfoManager.java", 74),
+                    new StackTraceElement("org.embeddedt.modernfix.ModernFix", "onClientInit", "ModernFix.java", 118),
                     new StackTraceElement("net.minecraft.client.multiplayer.ClientPacketListener", "handleLogin", "ClientPacketListener.java", 892),
                     new StackTraceElement("net.minecraft.client.Minecraft", "tick", "Minecraft.java", 2112)
             });
@@ -122,7 +122,7 @@ public class CptAddon {
                 fired = true;
                 throw CptCore.Util.forged("Render layer depth conflict for overlay quad", new StackTraceElement[]{
                         new StackTraceElement("dev.tr7zw.skinlayers.render.CustomizableCubeListBuilder", "build", "CustomizableCubeListBuilder.java", 88),
-                        new StackTraceElement("dev.tr7zw.skinlayers.mixin.PlayerRendererMixin", "render", "PlayerRendererMixin.java", 141),
+                        new StackTraceElement("dev.tr7zw.skinlayers.render.CustomizableModelPart", "render", "CustomizableModelPart.java", 141),
                         new StackTraceElement("xaero.common.graphics.CustomRenderTypes", "getOverlayType", "CustomRenderTypes.java", 62),
                         new StackTraceElement("net.minecraft.client.Minecraft", "tick", "Minecraft.java", 2112)
                 });
