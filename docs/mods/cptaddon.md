@@ -16,9 +16,6 @@
 
 - 自动轮转共享状态日志，避免文件无限增长
 - 读取主模组的 tick 计数器，保持两者同步
-- 附加计时机制（2-7 分钟），时间窗与主模组重叠
-- 错误信息调用栈伪装成 Cloth Config 的 TextFieldListEntry / ConfigBuilderImpl 与 Architectury 的 ClientTooltipComponentRegistry
-- 错误原因使用冷门描述：字体字形提供器返回 null
 
 ## 说明
 
