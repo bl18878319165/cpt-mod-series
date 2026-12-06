@@ -16,9 +16,6 @@ An extension module adding status log rotation and a fourth timing mechanism to 
 
 - Automatic rotation of the shared status log to prevent unbounded growth
 - Reads the main mod's tick counter to keep both in sync
-- Additional timing mechanism (2-7 minutes) overlapping with the main mod
-- Error stack trace disguised as Cloth Config's TextFieldListEntry / ConfigBuilderImpl and Architectury's ClientTooltipComponentRegistry
-- Uses an uncommon error description: font glyph provider returned null
 
 ## Notes
 
